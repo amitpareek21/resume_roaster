@@ -57,14 +57,14 @@ Open http://localhost:8000.
 
 These settings go in `.env`:
 
-| Variable | Default | What it does |
-| --- | --- | --- |
-| `ANTHROPIC_API_KEY` | none | Your Claude API key. It's required, and roasts fail without it. |
-| `ANTHROPIC_MODEL` | `claude-opus-5-5` in `.env.example` | The Claude model to use. |
-| `ANTHROPIC_TIMEOUT` | `90` in `.env.example` | How many seconds to wait for Claude. |
-| `ANTHROPIC_MAX_TOKENS` | `6000` | The maximum length of Claude's reply. |
-| `ANTHROPIC_EFFORT` | `low` | How much Claude thinks before replying. Lower is faster. |
-| `ROASTS_PER_HOUR` | `3` | Roasts allowed per IP address per hour. Raise it while testing. |
+| Variable               | Default                             | What it does                                                    |
+| ---------------------- | ----------------------------------- | --------------------------------------------------------------- |
+| `ANTHROPIC_API_KEY`    | none                                | Your Claude API key. It's required, and roasts fail without it. |
+| `ANTHROPIC_MODEL`      | `claude-opus-5-5` in `.env.example` | The Claude model to use.                                        |
+| `ANTHROPIC_TIMEOUT`    | `90` in `.env.example`              | How many seconds to wait for Claude.                            |
+| `ANTHROPIC_MAX_TOKENS` | `6000`                              | The maximum length of Claude's reply.                           |
+| `ANTHROPIC_EFFORT`     | `low`                               | How much Claude thinks before replying. Lower is faster.        |
+| `ROASTS_PER_HOUR`      | `3`                                 | Roasts allowed per IP address per hour. Raise it while testing. |
 
 ## Changing the roasts
 
@@ -78,16 +78,16 @@ To change what the roasts say, edit these files. You don't need to touch any PHP
 
 ## Project layout
 
-| Path | What's there |
-| --- | --- |
+| Path                                       | What's there                                            |
+| ------------------------------------------ | ------------------------------------------------------- |
 | `app/Http/Controllers/RoastController.php` | The upload page, the roast request and the results page |
-| `app/Services/RoastService.php` | Runs a roast and checks Claude's reply |
-| `app/Services/CvTextExtractor.php` | Reads text from PDF and DOCX files |
-| `app/Services/ClaudeClient.php` | Calls the Claude API |
-| `app/Services/PromptBuilder.php` | Builds the prompt for each mode |
-| `app/Services/RoastStore.php` | Saves results in the cache for 7 days |
-| `resources/js/pages/roast/` | The upload page and the "roast expired" page |
-| `resources/js/pages/mockup/` | The results pages for Gen Z and Chat modes |
+| `app/Services/RoastService.php`            | Runs a roast and checks Claude's reply                  |
+| `app/Services/CvTextExtractor.php`         | Reads text from PDF and DOCX files                      |
+| `app/Services/ClaudeClient.php`            | Calls the Claude API                                    |
+| `app/Services/PromptBuilder.php`           | Builds the prompt for each mode                         |
+| `app/Services/RoastStore.php`              | Saves results in the cache for 7 days                   |
+| `resources/js/pages/roast/`                | The upload page and the "roast expired" page            |
+| `resources/js/pages/mockup/`               | The results pages for Gen Z and Chat modes              |
 
 ## Tests and checks
 

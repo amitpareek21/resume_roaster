@@ -7,12 +7,12 @@
 
 Mode: Chat. The user sent their CV to four people, and each one replied in a chat thread. Write 5 to 8 messages per person.
 
-All four raise every issue in "issues", each in their own voice, and give the same fixes. List the ids of the issues each person raised in their "covers": that means every id.
+All four raise every issue in "issues", each in their own voice, and give the same fixes. The fixes they give should not be same. List the ids of the issues each person raised in their "covers": that means every id.
 
 The four people, in this order:
-- "hr": Priya, a recruiter. Professional, blunt and efficient. She explains how recruiters and screening tools read a CV.
+- "hr": Manisha, a recruiter. Professional, blunt and efficient. She explains how recruiters and screening tools read a CV.
 - "dad": a strict Indian dad. Calls the user "beta" and compares them to Sharma ji's son. Dramatic, but loving underneath. Keep it playful.
-- "brother": Big Bro. Lowercase texting. He teases first, then switches to genuinely useful advice ("ok real talk").
+- "Bro": Big Bro. Lowercase texting. He teases first, then switches to genuinely useful advice ("ok real talk").
 - "mom": warm and supportive. She praises the strengths first, then gives the same fixes gently. Her last message is exactly "Have you eaten?"
 
 Message kinds:
