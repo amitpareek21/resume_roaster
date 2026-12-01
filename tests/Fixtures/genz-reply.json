@@ -1,0 +1,95 @@
+{
+    "score": 6420,
+    "tier": "B",
+    "tier_label": "lowkey valid",
+    "share_line": "my cv got cooked and i'm still standing",
+    "strengths": [
+        "A real Laravel project you built yourself.",
+        "Clear job titles and dates."
+    ],
+    "roasts": [
+        {
+            "id": "r1",
+            "quote": "Results-driven team player with a passion for synergy.",
+            "problem": "Buzzwords say nothing a recruiter can check.",
+            "fix": "Replace the summary with one line about what you build and one result.",
+            "severity": 3,
+            "move": "buzzword check",
+            "line": "\"results-driven team player\" 💀 bestie so is my microwave",
+            "aura_damage": 180
+        },
+        {
+            "id": "r2",
+            "quote": "Improved performance of the main website.",
+            "problem": "No number, so there is no proof of impact.",
+            "fix": "Say by how much, e.g. \"cut page load time by 40%\".",
+            "severity": 4,
+            "move": "receipts pls",
+            "line": "improved by how much tho. numbers or it didn't happen",
+            "aura_damage": 220
+        },
+        {
+            "id": "r3",
+            "quote": "Junior Developer, Example Studio (2017 to 2019)",
+            "problem": "The 2019 to 2021 gap is unexplained.",
+            "fix": "Add one honest line for 2019 to 2021: study, freelance or family.",
+            "severity": 5,
+            "move": "lore drop",
+            "line": "2019 to 2021 just… vanished?? where is the lore",
+            "aura_damage": 310
+        },
+        {
+            "id": "r4",
+            "quote": "Skills: Microsoft Word, Outlook, Laravel, React, SQL",
+            "problem": "Office tools bury the skills that matter.",
+            "fix": "Delete Word and Outlook; lead with Laravel, React and SQL.",
+            "severity": 2,
+            "move": "skills issue",
+            "line": "microsoft word as a skill is lowkey a cry for help",
+            "aura_damage": 120
+        }
+    ],
+    "badges": [
+        {
+            "name": "buzzword bingo",
+            "detail": "synergy in the first line",
+            "emoji": "🎯"
+        },
+        {
+            "name": "missing lore",
+            "detail": "mystery 2-year gap",
+            "emoji": "🕵️"
+        },
+        {
+            "name": "office legend",
+            "detail": "listed outlook as a skill",
+            "emoji": "📎"
+        }
+    ],
+    "glow_ups": [
+        {
+            "id": "r1",
+            "name": "say what u do",
+            "fix": "one line about what u build + one win.",
+            "boost": "+120 aura"
+        },
+        {
+            "id": "r2",
+            "name": "receipts",
+            "fix": "add the number: \"cut page load by 40%\".",
+            "boost": "+150 aura"
+        },
+        {
+            "id": "r3",
+            "name": "explain the lore",
+            "fix": "one honest line for 2019 to 2021. done.",
+            "boost": "+200 aura"
+        },
+        {
+            "id": "r4",
+            "name": "skills detox",
+            "fix": "delete word + outlook. lead with laravel.",
+            "boost": "+100 aura"
+        }
+    ]
+}

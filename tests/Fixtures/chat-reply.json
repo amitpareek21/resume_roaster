@@ -1,0 +1,124 @@
+{
+    "score": 5200,
+    "tier": "B",
+    "strengths": [
+        "A real Laravel project you built yourself.",
+        "Clear job titles and dates."
+    ],
+    "issues": [
+        {
+            "id": "i1",
+            "quote": "Results-driven team player with a passion for synergy.",
+            "problem": "Buzzwords say nothing a recruiter can check.",
+            "fix": "Replace the summary with what you build and one result.",
+            "severity": 3
+        },
+        {
+            "id": "i2",
+            "quote": "Improved performance of the main website.",
+            "problem": "No number, so no proof of impact.",
+            "fix": "Say by how much.",
+            "severity": 4
+        },
+        {
+            "id": "i3",
+            "quote": "Junior Developer, Example Studio (2017 to 2019)",
+            "problem": "The 2019 to 2021 gap is unexplained.",
+            "fix": "Add one honest line for the gap.",
+            "severity": 5
+        },
+        {
+            "id": "i4",
+            "quote": "Skills: Microsoft Word, Outlook, Laravel, React, SQL",
+            "problem": "Office tools bury the real skills.",
+            "fix": "Lead with Laravel, React and SQL.",
+            "severity": 2
+        }
+    ],
+    "contacts": [
+        {
+            "id": "hr",
+            "covers": ["i1", "i2", "i3", "i4"],
+            "messages": [
+                {
+                    "kind": "text",
+                    "text": "Hi! Thanks for sharing your CV.",
+                    "reaction": null
+                },
+                {
+                    "kind": "text",
+                    "text": "\"Results-driven team player\" tells me nothing, and \"improved performance\" needs a number.",
+                    "reaction": "😭"
+                },
+                {
+                    "kind": "fixes",
+                    "title": "What would get you shortlisted",
+                    "items": [
+                        "Add a number to your top bullets",
+                        "One line for the 2019 to 2021 gap",
+                        "Lead with Laravel, not Word"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dad",
+            "covers": ["i1", "i2", "i3", "i4"],
+            "messages": [
+                {
+                    "kind": "text",
+                    "text": "Beta, I saw your CV.",
+                    "reaction": null
+                },
+                {
+                    "kind": "voice",
+                    "transcript": "Sharma ji's son has numbers on his CV. Where are yours? And write something for 2019 to 2021.",
+                    "duration": "1:47"
+                },
+                {
+                    "kind": "fixes",
+                    "title": "Do these things today",
+                    "items": [
+                        "Remove the buzzwords",
+                        "Add numbers",
+                        "Explain the gap",
+                        "Remove Word"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "brother",
+            "covers": ["i1", "i2", "i3", "i4"],
+            "messages": [
+                {
+                    "kind": "text",
+                    "text": "bro \"synergy\" in line one 😂",
+                    "reaction": "💀"
+                },
+                {
+                    "kind": "text",
+                    "text": "ok real talk: add numbers, explain the gap, cut word. lead with the laravel project.",
+                    "reaction": null
+                }
+            ]
+        },
+        {
+            "id": "mom",
+            "covers": ["i1", "i2", "i3", "i4"],
+            "messages": [
+                {
+                    "kind": "text",
+                    "text": "Your Laravel project is so good beta ❤️",
+                    "reaction": null
+                },
+                {
+                    "kind": "text",
+                    "text": "Maybe fewer big words, add a number or two, one line for the gap, and lead with Laravel?",
+                    "reaction": null
+                },
+                { "kind": "text", "text": "Have you eaten?", "reaction": "❤️" }
+            ]
+        }
+    ]
+}
