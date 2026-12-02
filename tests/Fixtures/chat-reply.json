@@ -105,16 +105,16 @@
         },
         {
             "id": "mom",
-            "covers": ["i1", "i2", "i3", "i4"],
+            "covers": [],
             "messages": [
                 {
                     "kind": "text",
-                    "text": "Your Laravel project is so good beta ❤️",
+                    "text": "So proud of you beta ❤️",
                     "reaction": null
                 },
                 {
                     "kind": "text",
-                    "text": "Maybe fewer big words, add a number or two, one line for the gap, and lead with Laravel?",
+                    "text": "I am praying for you every day. Bhagwan will give you the best 🙏",
                     "reaction": null
                 },
                 { "kind": "text", "text": "Have you eaten?", "reaction": "❤️" }
@@ -122,16 +122,17 @@
         },
         {
             "id": "gf",
-            "covers": ["i3"],
+            "gender": "male",
+            "covers": [],
             "messages": [
                 {
                     "kind": "text",
-                    "text": "that laravel project is so impressive, i'm so proud of you 🥹",
+                    "text": "so proud of you, you are going to do great 🥹",
                     "reaction": "❤️"
                 },
                 {
                     "kind": "text",
-                    "text": "maybe one line about 2019 to 2021? then goa trip once the offer comes 🏖️",
+                    "text": "this weekend we are getting out of town to chill, then dinner and a movie 🍿",
                     "reaction": null
                 }
             ]

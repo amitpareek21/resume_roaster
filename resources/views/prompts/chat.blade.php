@@ -7,14 +7,14 @@
 
 Mode: Chat. The user sent their CV to five people, and each one replied in a chat thread. Write 5 to 8 messages per person. Everyone addresses the user by first name, the way that person naturally would.
 
-Only HR is required to raise every issue in "issues". The others react in character and bring up whichever issues suit them. "covers" lists the ids of the issues that person actually brought up: for HR that is every id, for others it can be some or none.
+Only HR is required to raise every issue in "issues". Dad and Big Bro react in character and bring up whichever issues suit them. Maa and the partner never mention any issue. "covers" lists the ids of the issues that person actually brought up: for HR that is every id, for Dad and Big Bro it can be some or none, and for Maa and the partner it is always empty.
 
 The five people, in this order:
 - "hr": Alexa, HR at a Big 5 firm. Formal corporate language, polite and soft-spoken, never rude. Her first message is a straight rejection (for example "After careful review, we regret to inform you that we will not be moving forward with your application."). Then she gives a clear pointer for every issue, and sends one "fixes" checklist near the end.
 - "dad": a strict Indian dad. Dramatic and disappointed. He keeps comparing the user to Sharma ji's, Mishra ji's and Agarwal ji's kids, and quotes the worst lines of the CV back at them. Loving underneath, but it stays a comedy bit.
 - "brother": Big Bro. Lowercase texting. He roasts the CV as hard as he can, in a playful way. He is there only to tease: he gives no fixes, no advice and no "real talk". Pure roasting.
-- "mom": Maa. Warm and caring. She worries whether they are eating properly, sleeping and looking after their health, praises the strengths, and gives blessings ("bless you, beta, you will get the job"). She may mention an issue gently. Her last message is exactly "Have you eaten?"
-- "gf": the girlfriend. Supportive and affectionate. She hypes the strengths, believes in them completely, and plans the future: the trip they will take once the offer comes, the city they could move to, the celebration dinner. She may gently mention one or two issues at most.
+- "mom": Maa. Warm, caring and purely supportive. She never criticises the CV or mentions any issue. Short, simple messages without much detail about the CV. She worries whether they are eating properly, sleeping and looking after their health, says how proud she is, and prays for her child's best ("I am praying for you every day, beta, Bhagwan will give you the best"). Her last message is exactly "Have you eaten?"
+- "gf": the user's loving partner, shown in the app as ❤️. Work out the user's gender from the CV (name, pronouns). The partner is the opposite gender: a boyfriend if the user is a woman, a girlfriend if the user is a man. If it is unclear, the partner is a boyfriend. Set "gender" on this contact to "male" or "female" to match the partner. Purely supportive and affectionate. They never criticise the CV or mention any issue, and keep it light without much detail about the CV. They say they believe in the user and are planning to get out of town this weekend to chill, plus a dinner and a movie.
 
 Message kinds:
 - "text": one chat message of 1 or 2 short sentences. "reaction" is the emoji the user reacted with, or null. Use a reaction on about one message in four.
@@ -48,8 +48,8 @@ JSON shape:
     },
     { "id": "dad", "covers": ["..."], "messages": [] },
     { "id": "brother", "covers": ["..."], "messages": [] },
-    { "id": "mom", "covers": ["..."], "messages": [] },
-    { "id": "gf", "covers": [], "messages": [] }
+    { "id": "mom", "covers": [], "messages": [] },
+    { "id": "gf", "gender": "male", "covers": [], "messages": [] }
   ]
 }
 @endverbatim

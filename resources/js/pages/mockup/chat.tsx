@@ -36,6 +36,21 @@ function clock(minutesAfter: number): string {
 }
 
 /**
+ * The ❤️ partner's avatar, from the gender Claude picked for them.
+ * Older saved roasts have no gender, so they keep the persona's avatar.
+ */
+function partnerAvatar(gender?: 'male' | 'female'): string | undefined {
+    switch (gender) {
+        case 'male':
+            return '👨🏽';
+        case 'female':
+            return '👩🏽';
+        default:
+            return undefined;
+    }
+}
+
+/**
  * Turn Claude's replies into the Contact shape the chat UI already uses.
  * Names, avatars and colours stay in chat-data.ts; Claude only writes the
  * messages. The frontend adds the PDF bubble and the times.
@@ -93,6 +108,7 @@ function fromRoast(roast: ChatRoast): Contact[] {
         return [
             {
                 ...persona,
+                avatar: partnerAvatar(replies.gender) ?? persona.avatar,
                 unread: messages.length,
                 time: messages.at(-1)?.time ?? clock(start),
                 messages: [cv, ...messages],

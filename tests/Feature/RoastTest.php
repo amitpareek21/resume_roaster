@@ -299,6 +299,36 @@ test('sets the tier from the score and makes mom ask if you have eaten', functio
         ->and(end($momMessages)['text'])->toBe('Have you eaten?');
 });
 
+test('makes the partner male when the reply leaves out their gender', function () {
+    $reply = replyFixture('chat');
+    unset($reply['contacts'][4]['gender']);
+    fakeClaude(json_encode($reply));
+
+    $response = $this->post(route('roast.store'), [
+        'cv' => cvUpload('cv.pdf'),
+        'mode' => 'chat',
+    ]);
+
+    $saved = app(RoastStore::class)->get(roastIdFrom($response->headers->get('Location')));
+
+    expect($saved['data']['contacts'][4]['gender'])->toBe('male');
+    Http::assertSentCount(1);
+});
+
+test('rejects a chat reply with an unknown partner gender', function () {
+    $reply = replyFixture('chat');
+    $reply['contacts'][4]['gender'] = 'other';
+    fakeClaude(json_encode($reply), json_encode($reply));
+
+    $response = $this->post(route('roast.store'), [
+        'cv' => cvUpload('cv.pdf'),
+        'mode' => 'chat',
+    ]);
+
+    $response->assertSessionHasErrors(['cv' => 'Our roaster got its words in a twist. Please try again in a minute.']);
+    Http::assertSentCount(2);
+});
+
 test('shows a friendly error when the API is down', function () {
     config(['services.anthropic.key' => 'test-key']);
     Http::preventStrayRequests();

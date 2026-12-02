@@ -21,6 +21,9 @@ class RoastService
 
     public const string MOM_SIGN_OFF = 'Have you eaten?';
 
+    /** The ❤️ partner's gender when the CV doesn't make the user's clear. */
+    public const string DEFAULT_PARTNER_GENDER = 'male';
+
     public function __construct(
         private CvTextExtractor $extractor,
         private PromptBuilder $prompts,
@@ -135,6 +138,7 @@ class RoastService
         return $shared + $issue('issues') + [
             'contacts' => ['required', 'array', 'size:'.count(self::CONTACTS), $this->hrCoversEveryIssue($ids)],
             'contacts.*.id' => ['required', 'distinct', 'in:'.implode(',', self::CONTACTS)],
+            'contacts.*.gender' => ['nullable', 'in:male,female'],
             'contacts.*.covers' => ['present', 'array'],
             'contacts.*.covers.*' => ['string', 'in:'.implode(',', $ids)],
             $messages => ['required', 'array', 'min:1'],
@@ -151,7 +155,8 @@ class RoastService
 
     /**
      * Free fixes instead of a paid retry: the tier always matches the score,
-     * and Maa always asks if you've eaten.
+     * Maa always asks if you've eaten, and the partner is male when Claude
+     * didn't say.
      *
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
@@ -166,6 +171,10 @@ class RoastService
 
                 if ($contact['id'] === 'mom' && ! str_contains(strtolower((string) ($last['text'] ?? '')), 'eaten')) {
                     $data['contacts'][$index]['messages'][] = ['kind' => 'text', 'text' => self::MOM_SIGN_OFF, 'reaction' => null];
+                }
+
+                if ($contact['id'] === 'gf' && ! isset($contact['gender'])) {
+                    $data['contacts'][$index]['gender'] = self::DEFAULT_PARTNER_GENDER;
                 }
             }
         }

@@ -2,7 +2,7 @@
  * Chat mode: five people you sent your CV to, and how each one replied.
  * HR raises every real problem (fonts, the 2019–2021 gap, missing numbers,
  * buzzwords, weak skills list) and gives the fixes. Everyone else reacts in
- * character: Dad compares, Bro only teases, Maa and GF cheer you on.
+ * character: Dad compares, Bro only teases, Maa and your ❤️ only cheer you on.
  */
 
 export type ChatMessage =
@@ -224,26 +224,14 @@ export const contacts: Contact[] = [
             {
                 from: 'them',
                 kind: 'text',
-                text: 'Your projects are really good! Put them first so everyone sees them',
-                time: '9:34',
-            },
-            {
-                from: 'them',
-                kind: 'text',
                 text: 'Are you sleeping properly? Making CVs at 2am is not good for health beta',
                 time: '9:34',
             },
             {
                 from: 'them',
                 kind: 'text',
-                text: 'Small thing: the 2020 gap. Just write you were freelancing and learning. It is true!',
+                text: 'I did puja for you today. I am praying for you every day 🪔',
                 time: '9:34',
-            },
-            {
-                from: 'them',
-                kind: 'text',
-                text: 'And maybe only one font? It is a bit busy for my eyes 🙈',
-                time: '9:35',
             },
             {
                 from: 'them',
@@ -262,7 +250,7 @@ export const contacts: Contact[] = [
     },
     {
         id: 'gf',
-        name: 'GF',
+        name: '❤️',
         avatar: '👩🏽',
         avatarBg: 'bg-[#e5d8ff]',
         status: 'online',
@@ -280,19 +268,19 @@ export const contacts: Contact[] = [
             {
                 from: 'them',
                 kind: 'text',
-                text: 'your laravel project is the best thing on there. put it right at the top',
+                text: 'you are going to do great, i just know it',
                 time: '9:30',
             },
             {
                 from: 'them',
                 kind: 'text',
-                text: 'once the offer comes we are doing goa. i already made a list 🏖️',
+                text: 'this weekend we are getting out of the city. no laptops, just chill 🚗',
                 time: '9:30',
             },
             {
                 from: 'them',
                 kind: 'text',
-                text: 'and if it is bangalore we can finally get that flat with the balcony 🪴',
+                text: 'and dinner + movie on saturday. i already booked the seats 🍿',
                 time: '9:31',
             },
         ],

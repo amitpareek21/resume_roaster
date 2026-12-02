@@ -52,6 +52,8 @@ export type ChatRoast = RoastBase & {
     issues: Issue[];
     contacts: {
         id: 'hr' | 'dad' | 'brother' | 'mom' | 'gf';
+        /** The ❤️ partner's gender. Older saved roasts don't have it. */
+        gender?: 'male' | 'female';
         covers: string[];
         messages: ChatRoastMessage[];
     }[];
