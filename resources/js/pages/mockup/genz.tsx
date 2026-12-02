@@ -50,6 +50,7 @@ type GenzView = {
     tier: string;
     tierLabel: string;
     shareLine: string;
+    opener: string;
     stats: string;
     strengths: string[];
     badges: { name: string; detail: string; emoji: string }[];
@@ -92,6 +93,7 @@ function fromRoast(roast: GenzRoast): GenzView {
         tier: roast.tier,
         tierLabel: roast.tier_label,
         shareLine: roast.share_line,
+        opener: roast.opener,
         stats: `${roast.roasts.length} roasts · ${crits} ${crits === 1 ? 'crit' : 'crits'}`,
         strengths: roast.strengths,
         badges: roast.badges,
@@ -109,6 +111,7 @@ function placeholder(): GenzView {
         tier: genzYourTier,
         tierLabel: genzTiers.find((t) => t.tier === genzYourTier)?.label ?? '',
         shareLine: 'my cv got cooked',
+        opener: "bestie… you're really sending this out? bold. 💀",
         stats: `${result.turns} rounds · ${result.critsTaken} crits · top 38% of cvs today`,
         strengths: [],
         badges: genzBadges,
@@ -308,7 +311,9 @@ function Landing() {
 /* ------------------------------------------------------------------ */
 
 function Battle({ view }: { view: GenzView }) {
-    const { hp, turn, attack, log, resting } = useBattleLoop(view.roasts);
+    const { hp, turn, attack, log, resting, finished } = useBattleLoop(
+        view.roasts,
+    );
     const aura = hp * 10;
     // Oldest message first, like a real chat.
     const messages = [...log].reverse();
@@ -343,6 +348,23 @@ function Battle({ view }: { view: GenzView }) {
                         <ChatBubble side="right">
                             ok here's my cv. be honest 🙏
                         </ChatBubble>
+
+                        {/* The opening punchline, before the roasts start. */}
+                        <div className="flex flex-col items-start gap-1.5">
+                            <span
+                                className={`${mono} pl-12 text-[11px] text-black/40`}
+                            >
+                                {genzBoss.handle}
+                            </span>
+                            <div className="flex items-end gap-2">
+                                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#ffc2dd] text-lg">
+                                    {genzBoss.avatar}
+                                </span>
+                                <ChatBubble side="left">
+                                    {view.opener}
+                                </ChatBubble>
+                            </div>
+                        </div>
 
                         {/* `layout` makes older messages slide up smoothly when a new one arrives. */}
                         <AnimatePresence initial={false}>
@@ -408,7 +430,7 @@ function Battle({ view }: { view: GenzView }) {
                             ))}
                         </AnimatePresence>
 
-                        {resting && <TypingDots />}
+                        {!finished && <TypingDots />}
                     </div>
 
                     <div className="flex items-center gap-3 border-t border-black/5 px-5 py-3">

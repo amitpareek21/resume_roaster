@@ -1,7 +1,8 @@
 /**
- * Chat mode: four people you sent your CV to, and how each one replied.
- * Every persona covers the same real problems (fonts, the 2019–2021 gap,
- * missing numbers, buzzwords, weak skills list). Only the voice changes.
+ * Chat mode: five people you sent your CV to, and how each one replied.
+ * HR raises every real problem (fonts, the 2019–2021 gap, missing numbers,
+ * buzzwords, weak skills list) and gives the fixes. Everyone else reacts in
+ * character: Dad compares, Bro only teases, Maa and GF cheer you on.
  */
 
 export type ChatMessage =
@@ -29,7 +30,7 @@ export type ChatMessage =
       };
 
 export type Contact = {
-    id: 'hr' | 'dad' | 'brother' | 'mom';
+    id: 'hr' | 'dad' | 'brother' | 'mom' | 'gf';
     name: string;
     avatar: string;
     avatarBg: string;
@@ -80,6 +81,12 @@ export const contacts: Contact[] = [
             {
                 from: 'them',
                 kind: 'text',
+                text: "Mishra ji's daughter wrote numbers in every line. Agarwal ji's son also. Where are your numbers?",
+                time: '9:48',
+            },
+            {
+                from: 'them',
+                kind: 'text',
                 text: 'And what is this 2019 to 2021? I know you were at home. Write SOMETHING.',
                 time: '9:49',
             },
@@ -90,23 +97,12 @@ export const contacts: Contact[] = [
                 time: '9:50',
                 reaction: '💀',
             },
-            { from: 'them', kind: 'voice', duration: '1:47', time: '9:51' },
-            {
-                from: 'them',
-                kind: 'fixes',
-                title: 'Do these 3 things today',
-                items: [
-                    'One font only',
-                    'Explain 2019–2021 in one line',
-                    'Remove Word, add Laravel + React',
-                ],
-                time: '9:52',
-            },
+            { from: 'them', kind: 'voice', duration: '1:47', time: '9:52' },
         ],
     },
     {
         id: 'hr',
-        name: 'Priya (HR, TechCorp)',
+        name: 'Alexa (HR, Big 5)',
         avatar: '👩🏻‍💼',
         avatarBg: 'bg-[#d4e4ff]',
         status: 'online',
@@ -117,13 +113,13 @@ export const contacts: Contact[] = [
             {
                 from: 'them',
                 kind: 'text',
-                text: 'Hi! Thanks for sharing your CV.',
+                text: 'Thank you for your application. After careful review, we regret to inform you that we will not be moving forward at this time.',
                 time: '9:43',
             },
             {
                 from: 'them',
                 kind: 'text',
-                text: "Honest feedback: I spent 6 seconds on it. That's normal. I stopped at the third font.",
+                text: 'For transparency, our initial screen takes about 6 seconds. The use of three fonts ended it early.',
                 time: '9:43',
             },
             {
@@ -147,7 +143,7 @@ export const contacts: Contact[] = [
             {
                 from: 'them',
                 kind: 'fixes',
-                title: 'What would get you shortlisted',
+                title: 'Feedback for future applications',
                 items: [
                     'Add a number to your top 3 bullets',
                     'Cut buzzwords from the summary',
@@ -191,27 +187,27 @@ export const contacts: Contact[] = [
             {
                 from: 'them',
                 kind: 'text',
-                text: 'ok real talk. your laravel project is actually good. why is it on page 2',
+                text: '"Microsoft Word" in skills 😭 next add "can breathe unassisted"',
                 time: '9:39',
             },
             {
                 from: 'them',
                 kind: 'text',
-                text: 'move it to the top. lead with that',
+                text: 'CV_final_FINAL_v3. the file name has more drafts than your career has wins',
                 time: '9:40',
             },
             {
                 from: 'them',
                 kind: 'text',
-                text: "send me v4. I'll check it before mom sees it",
+                text: "screenshotted for the family group. you're welcome",
                 time: '9:40',
-                reaction: '🙏',
+                reaction: '😡',
             },
         ],
     },
     {
         id: 'mom',
-        name: 'Mom',
+        name: 'Maa',
         avatar: '👩🏽',
         avatarBg: 'bg-[#ffd1df]',
         status: 'typing…',
@@ -234,6 +230,12 @@ export const contacts: Contact[] = [
             {
                 from: 'them',
                 kind: 'text',
+                text: 'Are you sleeping properly? Making CVs at 2am is not good for health beta',
+                time: '9:34',
+            },
+            {
+                from: 'them',
+                kind: 'text',
                 text: 'Small thing: the 2020 gap. Just write you were freelancing and learning. It is true!',
                 time: '9:34',
             },
@@ -246,7 +248,7 @@ export const contacts: Contact[] = [
             {
                 from: 'them',
                 kind: 'text',
-                text: 'You will get the job. I know it 🙏',
+                text: 'Bhagwan ka aashirwad hai. You will get the job, I know it 🙏',
                 time: '9:35',
                 reaction: '❤️',
             },
@@ -255,6 +257,43 @@ export const contacts: Contact[] = [
                 kind: 'text',
                 text: 'Have you eaten?',
                 time: '9:36',
+            },
+        ],
+    },
+    {
+        id: 'gf',
+        name: 'GF',
+        avatar: '👩🏽',
+        avatarBg: 'bg-[#e5d8ff]',
+        status: 'online',
+        unread: 4,
+        time: '9:31',
+        messages: [
+            cv,
+            {
+                from: 'them',
+                kind: 'text',
+                text: 'omg you finally sent it out!! so proud of you 🥹',
+                time: '9:29',
+                reaction: '❤️',
+            },
+            {
+                from: 'them',
+                kind: 'text',
+                text: 'your laravel project is the best thing on there. put it right at the top',
+                time: '9:30',
+            },
+            {
+                from: 'them',
+                kind: 'text',
+                text: 'once the offer comes we are doing goa. i already made a list 🏖️',
+                time: '9:30',
+            },
+            {
+                from: 'them',
+                kind: 'text',
+                text: 'and if it is bangalore we can finally get that flat with the balcony 🪴',
+                time: '9:31',
             },
         ],
     },

@@ -17,7 +17,7 @@ class RoastService
     /** One call, plus one retry if the JSON comes back broken. */
     private const int MAX_ATTEMPTS = 2;
 
-    public const array CONTACTS = ['hr', 'dad', 'brother', 'mom'];
+    public const array CONTACTS = ['hr', 'dad', 'brother', 'mom', 'gf'];
 
     public const string MOM_SIGN_OFF = 'Have you eaten?';
 
@@ -94,12 +94,12 @@ class RoastService
         $shared = [
             'score' => ['required', 'integer', 'between:0,10000'],
             'tier' => ['required', 'in:S,A,B,C,D'],
-            'strengths' => ['required', 'array', 'between:2,3'],
+            'strengths' => ['required', 'array', 'between:1,3'],
             'strengths.*' => ['required', 'string'],
         ];
 
         $issue = fn (string $list): array => [
-            $list => ['required', 'array', 'between:4,6'],
+            $list => ['required', 'array', 'between:4,7'],
             "{$list}.*.id" => ['required', 'string', 'distinct'],
             "{$list}.*.quote" => ['required', 'string'],
             "{$list}.*.problem" => ['required', 'string'],
@@ -112,6 +112,7 @@ class RoastService
 
             return $shared + $issue('roasts') + [
                 'tier_label' => ['required', 'string'],
+                'opener' => ['required', 'string'],
                 'share_line' => ['required', 'string'],
                 'roasts.*.move' => ['required', 'string'],
                 'roasts.*.line' => ['required', 'string'],
@@ -132,9 +133,10 @@ class RoastService
         $messages = 'contacts.*.messages';
 
         return $shared + $issue('issues') + [
-            'contacts' => ['required', 'array', 'size:4'],
+            'contacts' => ['required', 'array', 'size:'.count(self::CONTACTS), $this->hrCoversEveryIssue($ids)],
             'contacts.*.id' => ['required', 'distinct', 'in:'.implode(',', self::CONTACTS)],
-            'contacts.*.covers' => ['required', 'array', $this->coversEveryIssue($ids)],
+            'contacts.*.covers' => ['present', 'array'],
+            'contacts.*.covers.*' => ['string', 'in:'.implode(',', $ids)],
             $messages => ['required', 'array', 'min:1'],
             "{$messages}.*.kind" => ['required', 'in:text,voice,fixes'],
             "{$messages}.*.text" => ["required_if:{$messages}.*.kind,text", 'string'],
@@ -149,7 +151,7 @@ class RoastService
 
     /**
      * Free fixes instead of a paid retry: the tier always matches the score,
-     * and Mom always asks if you've eaten.
+     * and Maa always asks if you've eaten.
      *
      * @param  array<string, mixed>  $data
      * @return array<string, mixed>
@@ -202,13 +204,19 @@ class RoastService
     }
 
     /**
+     * HR is the one who must raise every issue. The others react in
+     * character and can skip some.
+     *
      * @param  list<string>  $ids
      */
-    private function coversEveryIssue(array $ids): Closure
+    private function hrCoversEveryIssue(array $ids): Closure
     {
         return function (string $attribute, mixed $value, Closure $fail) use ($ids): void {
-            if (! is_array($value) || array_diff($ids, $value) !== []) {
-                $fail('Every contact must raise every issue.');
+            $hr = collect(is_array($value) ? $value : [])->firstWhere('id', 'hr');
+            $covers = is_array($hr) ? ($hr['covers'] ?? null) : null;
+
+            if (! is_array($covers) || array_diff($ids, $covers) !== []) {
+                $fail('HR must raise every issue.');
             }
         };
     }

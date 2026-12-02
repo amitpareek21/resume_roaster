@@ -18,8 +18,9 @@ export type BattleState = {
     bossHp: number; // the boss slowly loses HP too, for drama
     turn: number; // increases on every attack; used as an animation key
     attack: Roast; // the roast being shown right now
-    log: Roast[]; // the last few attacks, newest first
-    resting: boolean; // true for one beat between rounds (no attack shown)
+    log: Roast[]; // every attack so far, newest first
+    resting: boolean; // true for the first beat, before any attack
+    finished: boolean; // true once every roast has landed
 };
 
 const ATTACK_EVERY_MS = 2200;
@@ -28,21 +29,28 @@ const ATTACK_EVERY_MS = 2200;
 // leave it out to use the default set.
 export function useBattleLoop(list: Roast[] = roasts): BattleState {
     const [turn, setTurn] = useState(0);
+    const finished = turn >= list.length;
 
     useEffect(() => {
-        const timer = window.setInterval(() => {
+        // The battle plays once: after the last roast the timer stops and
+        // every message stays on screen.
+        if (finished) {
+            return;
+        }
+
+        const timer = window.setTimeout(() => {
             // Passing a function to a setter ("prev => prev + 1") is the safe
             // way to update state based on its previous value.
             setTurn((prev) => prev + 1);
         }, ATTACK_EVERY_MS);
 
-        return () => window.clearInterval(timer);
-    }, []); // [] = run once when the component first appears
+        return () => window.clearTimeout(timer);
+    }, [turn, finished]);
 
     // Everything below is *derived* from `turn` on every render, rather than
     // stored in more state. Less state means fewer things that can get out
     // of sync.
-    const round = turn % (list.length + 1); // one rest beat, then reset
+    const round = Math.min(turn, list.length);
     const hits = list.slice(0, round);
     const damageTaken = hits.reduce((sum, r) => sum + r.damage, 0);
 
@@ -51,7 +59,8 @@ export function useBattleLoop(list: Roast[] = roasts): BattleState {
         bossHp: 100 - round * 6,
         turn,
         attack: list[Math.max(0, round - 1)],
-        log: [...hits].reverse().slice(0, 3),
+        log: [...hits].reverse(),
         resting: round === 0,
+        finished,
     };
 }

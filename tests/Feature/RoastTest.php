@@ -157,7 +157,7 @@ test('roasts a DOCX in chat mode and saves the result', function () {
     $saved = app(RoastStore::class)->get(roastIdFrom($response->headers->get('Location')));
 
     expect($saved['mode'])->toBe('chat')
-        ->and($saved['data']['contacts'])->toHaveCount(4)
+        ->and($saved['data']['contacts'])->toHaveCount(5)
         ->and($saved['data']['file_type'])->toBe('docx');
 
     Http::assertSent(fn (Request $request): bool => str_contains($request['messages'][0]['content'], 'Acme Widgets & Co.'));
@@ -215,14 +215,66 @@ test('gives up with a friendly error after two broken replies', function () {
     Http::assertSentCount(2);
 });
 
-test('rejects a chat reply where one contact skips an issue', function () {
+test('rejects a chat reply where hr skips an issue', function () {
     $reply = replyFixture('chat');
-    $reply['contacts'][2]['covers'] = ['i1', 'i2', 'i4'];
+    $reply['contacts'][0]['covers'] = ['i1', 'i2', 'i4'];
     fakeClaude(json_encode($reply), json_encode($reply));
 
     $response = $this->post(route('roast.store'), [
         'cv' => cvUpload('cv.pdf'),
         'mode' => 'chat',
+    ]);
+
+    $response->assertSessionHasErrors(['cv' => 'Our roaster got its words in a twist. Please try again in a minute.']);
+    Http::assertSentCount(2);
+});
+
+test('accepts a chat reply where contacts other than hr skip issues', function () {
+    $reply = replyFixture('chat');
+    $reply['contacts'][2]['covers'] = [];
+    fakeClaude(json_encode($reply));
+
+    $response = $this->post(route('roast.store'), [
+        'cv' => cvUpload('cv.pdf'),
+        'mode' => 'chat',
+    ]);
+
+    $response->assertSessionHasNoErrors();
+    Http::assertSentCount(1);
+});
+
+test('accepts a gen z reply with seven roasts and one strength', function () {
+    $reply = replyFixture('genz');
+    $reply['strengths'] = [$reply['strengths'][0]];
+
+    foreach (['r5', 'r6', 'r7'] as $id) {
+        $reply['roasts'][] = [...$reply['roasts'][0], 'id' => $id];
+        $reply['glow_ups'][] = [...$reply['glow_ups'][0], 'id' => $id];
+    }
+
+    fakeClaude(json_encode($reply));
+
+    $response = $this->post(route('roast.store'), [
+        'cv' => cvUpload('cv.pdf'),
+        'mode' => 'genz',
+        'level' => 'hard',
+    ]);
+
+    $saved = app(RoastStore::class)->get(roastIdFrom($response->headers->get('Location')));
+
+    expect($saved['data']['roasts'])->toHaveCount(7)
+        ->and($saved['data']['strengths'])->toHaveCount(1);
+});
+
+test('rejects a gen z reply without an opener', function () {
+    $reply = replyFixture('genz');
+    unset($reply['opener']);
+    fakeClaude(json_encode($reply), json_encode($reply));
+
+    $response = $this->post(route('roast.store'), [
+        'cv' => cvUpload('cv.pdf'),
+        'mode' => 'genz',
+        'level' => 'hard',
     ]);
 
     $response->assertSessionHasErrors(['cv' => 'Our roaster got its words in a twist. Please try again in a minute.']);

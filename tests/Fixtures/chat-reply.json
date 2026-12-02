@@ -119,6 +119,22 @@
                 },
                 { "kind": "text", "text": "Have you eaten?", "reaction": "❤️" }
             ]
+        },
+        {
+            "id": "gf",
+            "covers": ["i3"],
+            "messages": [
+                {
+                    "kind": "text",
+                    "text": "that laravel project is so impressive, i'm so proud of you 🥹",
+                    "reaction": "❤️"
+                },
+                {
+                    "kind": "text",
+                    "text": "maybe one line about 2019 to 2021? then goa trip once the offer comes 🏖️",
+                    "reaction": null
+                }
+            ]
         }
     ]
 }

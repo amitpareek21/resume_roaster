@@ -33,6 +33,7 @@ type RoastBase = {
 export type GenzRoast = RoastBase & {
     tier_label: string;
     share_line: string;
+    opener: string;
     roasts: (Issue & { move: string; line: string; aura_damage: number })[];
     badges: { name: string; detail: string; emoji: string }[];
     glow_ups: { id: string; name: string; fix: string; boost: string }[];
@@ -50,7 +51,7 @@ export type ChatRoastMessage =
 export type ChatRoast = RoastBase & {
     issues: Issue[];
     contacts: {
-        id: 'hr' | 'dad' | 'brother' | 'mom';
+        id: 'hr' | 'dad' | 'brother' | 'mom' | 'gf';
         covers: string[];
         messages: ChatRoastMessage[];
     }[];
