@@ -159,7 +159,7 @@ function ChatScreen({
         <div
             className={`min-h-screen bg-[#ece7e1] ${font} text-[#1d1b1a] antialiased`}
         >
-            <Head title="Resume Roaster · Chat">
+            <Head title="Chat Roast">
                 <link
                     rel="stylesheet"
                     href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800"

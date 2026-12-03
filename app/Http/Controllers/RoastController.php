@@ -17,11 +17,31 @@ use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 class RoastController extends Controller
 {
     /**
+     * The page title and link-preview text for a shared result, by mode.
+     *
+     * @var array<string, array{title: string, description: string}>
+     */
+    private const array SHARE_PREVIEWS = [
+        'genz' => [
+            'title' => 'Gen Z Roast',
+            'description' => 'This CV just got cooked in the group chat: aura, tiers, badges and a glow-up plan. Get yours roasted next.',
+        ],
+        'chat' => [
+            'title' => 'Chat Roast',
+            'description' => 'HR, dad, big bro and mom all replied to this CV. See the roast, then get yours.',
+        ],
+    ];
+
+    /**
      * The upload page.
      */
     public function create(): Response
     {
-        return Inertia::render('roast/create');
+        return Inertia::render('roast/create')->withViewData([
+            'title' => 'Roast My Resume with AI',
+            'description' => 'Upload your resume (PDF or DOCX) and get it roasted by AI, Gen Z group-chat style or by HR, dad, big bro and mom. Then get the fixes. We never keep your CV.',
+            'indexable' => true,
+        ]);
     }
 
     /**
@@ -60,7 +80,10 @@ class RoastController extends Controller
         $roast = $store->get($id);
 
         if ($roast === null) {
-            return Inertia::render('roast/expired')->toResponse($request)->setStatusCode(404);
+            return Inertia::render('roast/expired')
+                ->withViewData(['title' => 'This roast has cooled down'])
+                ->toResponse($request)
+                ->setStatusCode(404);
         }
 
         // Only the chosen mode is generated, so send people to the one that exists.
@@ -68,9 +91,11 @@ class RoastController extends Controller
             return to_route('roast.show', ['id' => $id, 'mode' => $roast['mode']]);
         }
 
+        // Results hold someone's CV and expire, so search engines skip them,
+        // but link previews still describe the roast when it is shared.
         return Inertia::render("mockup/{$mode}", [
             'roast' => $roast['data'],
             'shareUrl' => route('roast.show', ['id' => $id, 'mode' => $mode]),
-        ])->toResponse($request);
+        ])->withViewData(self::SHARE_PREVIEWS[$mode])->toResponse($request);
     }
 }

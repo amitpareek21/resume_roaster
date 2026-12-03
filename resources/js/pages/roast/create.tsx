@@ -73,7 +73,7 @@ export default function CreateRoast() {
         <div
             className={`min-h-screen overflow-x-hidden bg-[#f7f5f0] ${sans} text-[#111] antialiased`}
         >
-            <Head title="Resume Roaster">
+            <Head title="Roast My Resume with AI">
                 <link
                     rel="stylesheet"
                     href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,700,800|dm-mono:500"
